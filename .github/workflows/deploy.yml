@@ -1,5 +1,5 @@
 
-name: Deploy NOVA SHOP
+name: Deploy Toolni
 
 on:
   push:
