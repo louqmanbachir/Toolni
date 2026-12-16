@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="NOVA SHOP - متجر إلكتروني لمنتجات متنوعة بالدينار الجزائري">
+  <meta name="description" content="Toolni - متجر إلكتروني لمنتجات متنوعة بالدينار الجزائري">
   <meta name="theme-color" content="#090909">
   <title>Toolni | متجر تولني</title>
   <style>
@@ -68,7 +68,7 @@
 <body>
 <header>
   <div class="container nav">
-    <a class="brand" href="#">NOVA SHOP<span>YOUR STYLE • YOUR CHOICE</span></a>
+    <a class="brand" href="#">Toolni<span>YOUR STYLE • YOUR CHOICE</span></a>
     <nav><a href="#home">الرئيسية</a><a href="#products">المنتجات</a><a href="#about">من نحن</a><a href="#contact">تواصل معنا</a></nav>
     <button class="cart-btn" onclick="openCart()">🛒 السلة <b id="cartCount">0</b></button>
   </div>
@@ -78,13 +78,13 @@
   <section class="hero" id="home">
     <div class="container hero-grid">
       <div>
-        <div class="eyebrow">WELCOME TO NOVA SHOP</div>
-        <h1>اكتشف التميّز<br>مع <em>NOVA SHOP</em></h1>
+        <div class="eyebrow">WELCOME TO Toolni</div>
+        <h1>اكتشف التميّز<br>مع <em>Toolni</em></h1>
         <p>وجهتك لاكتشاف منتجات متنوعة تجمع بين الجودة والأناقة. تسوّق بسهولة، واختر ما يناسبك.</p>
         <a class="primary" href="#products">تسوق الآن</a>
         <a class="secondary" href="#about">اكتشف المتجر</a>
       </div>
-      <div class="hero-art"><div class="orbit">NOVA</div></div>
+      <div class="hero-art"><div class="orbit">Toolni</div></div>
     </div>
   </section>
 
@@ -116,7 +116,7 @@
     <div class="container section-head"><div class="eyebrow">CONTACT</div><h2>تواصل معنا</h2><p>أضف هنا رقم هاتفك أو حسابات التواصل الخاصة بالمتجر.</p></div>
   </section>
 </main>
-<footer><div class="container">© <span id="year"></span> NOVA SHOP — جميع الحقوق محفوظة</div></footer>
+<footer><div class="container">© <span id="year"></span> Toolni — جميع الحقوق محفوظة</div></footer>
 
 <div class="modal" id="cartModal" onclick="if(event.target===this)closeCart()">
   <div class="modal-box">
@@ -172,7 +172,7 @@
     if(WHATSAPP_NUMBER==="213000000000"){alert('يرجى تعديل رقم واتساب المتجر داخل ملف index.html أولاً.');return;}
     const lines=cart.map(x=>{const p=products.find(y=>y.id===x.id);return `- ${p.name} × ${x.qty} = ${money(p.price*x.qty)}`}).join('%0A');
     const total=cart.reduce((s,x)=>s+products.find(p=>p.id===x.id).price*x.qty,0);
-    const msg=`طلب جديد من NOVA SHOP%0A${lines}%0Aالمجموع: ${money(total)}%0Aالاسم: ${encodeURIComponent(document.getElementById('customerName').value)}%0Aالهاتف: ${encodeURIComponent(document.getElementById('customerPhone').value)}%0Aالعنوان: ${encodeURIComponent(document.getElementById('customerAddress').value)}`;
+    const msg=`طلب جديد من Toolni%0A${lines}%0Aالمجموع: ${money(total)}%0Aالاسم: ${encodeURIComponent(document.getElementById('customerName').value)}%0Aالهاتف: ${encodeURIComponent(document.getElementById('customerPhone').value)}%0Aالعنوان: ${encodeURIComponent(document.getElementById('customerAddress').value)}`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`,'_blank');
   });
   document.getElementById('year').textContent=new Date().getFullYear();
