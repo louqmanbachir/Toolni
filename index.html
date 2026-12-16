@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101010">
+  <title>TOOLNI | متجرك الإلكتروني</title>
+  <style>
+    :root{--bg:#0d0d0f;--panel:#171719;--panel2:#202023;--gold:#d7b45a;--gold2:#f1d98d;--text:#f7f4ed;--muted:#aaa6a0;--line:#34312a}
+    *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+    a{color:inherit;text-decoration:none} button,input{font:inherit}
+    .top{background:#09090a;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+    .nav{max-width:1180px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .brand{font-size:25px;font-weight:900;letter-spacing:2px;color:var(--gold2)} .brand small{display:block;font-size:10px;letter-spacing:3px;color:var(--muted);font-weight:400;margin-top:-7px}
+    .nav-actions{display:flex;align-items:center;gap:10px}.btn{border:1px solid var(--gold);background:var(--gold);color:#17130a;padding:10px 17px;border-radius:10px;font-weight:700;cursor:pointer;transition:.2s}
+    .btn:hover{background:var(--gold2);transform:translateY(-1px)}.btn.outline{background:transparent;color:var(--gold2)}.btn.small{padding:7px 12px;font-size:13px}
+    .hero{max-width:1180px;margin:34px auto 26px;padding:55px 24px;border:1px solid #4b4025;border-radius:22px;background:radial-gradient(circle at 15% 25%,#49391b 0,transparent 34%),linear-gradient(120deg,#1b1a17,#101012 65%);text-align:center}
+    .eyebrow{color:var(--gold2);font-size:13px;letter-spacing:2px}.hero h1{font-size:clamp(30px,5vw,54px);line-height:1.25;margin:12px 0}.hero p{color:#c7c1b6;max-width:650px;margin:0 auto 22px}
+    .wrap{max-width:1180px;margin:auto;padding:0 20px 55px}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin:32px 0 18px}.section-head h2{margin:0;font-size:25px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}
+    .filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 22px}.filter{background:#1a1a1c;color:#d5d0c7;border:1px solid #38342b;border-radius:30px;padding:7px 15px;cursor:pointer}.filter.active{background:#3a301b;color:var(--gold2);border-color:var(--gold)}
+    .products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.product{background:var(--panel);border:1px solid #302d27;border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+    .visual{height:175px;display:grid;place-items:center;background:linear-gradient(145deg,#28251e,#141416);font-size:64px}.product-body{padding:16px;display:flex;flex-direction:column;flex:1}.tag{font-size:11px;color:var(--gold);margin-bottom:5px}.product h3{margin:0 0 5px;font-size:17px}.desc{color:var(--muted);font-size:13px;margin:0 0 13px;flex:1}.product-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-weight:800;color:var(--gold2);white-space:nowrap}
+    .cartbar{position:fixed;bottom:18px;left:18px;z-index:12;box-shadow:0 8px 35px #0009}
+    .overlay{display:none;position:fixed;inset:0;background:#000b;z-index:20;align-items:center;justify-content:center;padding:16px}.overlay.show{display:flex}
+    .modal{background:#18181a;border:1px solid #51452b;border-radius:18px;padding:22px;width:min(560px,100%);max-height:90vh;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center}.modal h2{margin:0;color:var(--gold2)}.close{background:none;border:0;color:white;font-size:25px;cursor:pointer}
+    .cart-items{margin:15px 0}.cart-line{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #34312a}.qty{display:flex;align-items:center;gap:8px}.qty button{background:#302b20;border:1px solid #5b4a28;color:var(--gold2);border-radius:6px;width:27px;height:27px;cursor:pointer}
+    .total{display:flex;justify-content:space-between;font-size:18px;font-weight:bold;color:var(--gold2);padding:12px 0}
+    .notice{background:#252116;border:1px solid #5a4824;color:#e7d7a8;padding:12px;border-radius:10px;font-size:13px;margin:12px 0}
+    textarea{width:100%;min-height:115px;background:#101012;border:1px solid #49402e;border-radius:10px;color:white;padding:12px;resize:vertical}
+    footer{border-top:1px solid var(--line);padding:25px 20px;text-align:center;color:var(--muted);font-size:13px}
+    @media(max-width:800px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{margin:18px 12px;padding:38px 18px}}
+    @media(max-width:520px){.products{grid-template-columns:1fr}.nav{padding:12px}.brand{font-size:21px}.nav .btn{padding:8px 11px}.section-head{align-items:start;flex-direction:column}.visual{height:155px}}
+  </style>
+</head>
+<body>
+<header class="top">
+  <nav class="nav">
+    <a class="brand" href="#">TOOLNI <small>YOUR SMART STORE</small></a>
+    <div class="nav-actions">
+      <button class="btn outline small" onclick="openCart()">🛒 السلة <span id="cartCount">0</span></button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="eyebrow">مرحباً بك في TOOLNI</div>
+  <h1>اكتشف منتجاتك المفضلة</h1>
+  <p>تسوّق بسهولة، اختر منتجاتك وأرسل طلبك عبر نموذج الطلب الإلكتروني. أسعار تجريبية بالدينار الجزائري قابلة للتعديل.</p>
+  <button class="btn" onclick="document.getElementById('productsSection').scrollIntoView({behavior:'smooth'})">تصفح المنتجات</button>
+</section>
+
+<main class="wrap" id="productsSection">
+  <div class="section-head"><div><h2>منتجات مختارة</h2><p>منتجات تجريبية — يمكنك تغيير الأسماء والأسعار لاحقاً</p></div></div>
+  <div class="filters" id="filters">
+    <button class="filter active" data-cat="الكل">الكل</button>
+    <button class="filter" data-cat="إلكترونيات">إلكترونيات</button>
+    <button class="filter" data-cat="إكسسوارات">إكسسوارات</button>
+    <button class="filter" data-cat="منزل">المنزل</button>
+  </div>
+  <div class="products" id="products"></div>
+</main>
+
+<button class="btn cartbar" onclick="openCart()">🛒 عرض السلة (<span id="floatingCount">0</span>)</button>
+
+<div class="overlay" id="cartOverlay" onclick="if(event.target===this)closeCart()">
+  <div class="modal">
+    <div class="modal-head"><h2>سلة المشتريات</h2><button class="close" onclick="closeCart()">×</button></div>
+    <div id="cartItems" class="cart-items"></div>
+    <div class="total"><span>المجموع</span><span id="cartTotal">0 دج</span></div>
+    <div class="notice">بعد تجهيز الطلب، انسخ ملخص المنتجات والصقه في خانة «الملاحظات» داخل نموذج Google Forms، ثم أكمل بياناتك وأرسل الطلب.</div>
+    <label for="orderSummary">ملخص طلبك</label>
+    <textarea id="orderSummary" readonly></textarea>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button class="btn" onclick="copySummary()">نسخ ملخص الطلب</button>
+      <button class="btn outline" onclick="goToForm()">المتابعة إلى نموذج الطلب</button>
+    </div>
+  </div>
+</div>
+
+<footer>© <span id="year"></span> TOOLNI — جميع الحقوق محفوظة</footer>
+
+<script>
+const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSeDoI9Pv1mOFXSrVkBzD_jCt66StTBt65Uwl6aX9mPHQjAoqQ/viewform";
+const products = [
+  {id:1,name:"سماعات لاسلكية",cat:"إلكترونيات",price:4500,emoji:"🎧",desc:"سماعات عملية للاستماع اليومي."},
+  {id:2,name:"ساعة ذكية",cat:"إلكترونيات",price:6800,emoji:"⌚",desc:"تصميم أنيق للاستخدام اليومي."},
+  {id:3,name:"حافظة هاتف",cat:"إكسسوارات",price:1200,emoji:"📱",desc:"حماية أنيقة لهاتفك."},
+  {id:4,name:"مصباح مكتبي",cat:"منزل",price:3200,emoji:"💡",desc:"إضاءة مناسبة للمكتب والدراسة."},
+  {id:5,name:"حقيبة عملية",cat:"إكسسوارات",price:3900,emoji:"🎒",desc:"حقيبة للاستخدام اليومي."},
+  {id:6,name:"منظم مكتب",cat:"منزل",price:1800,emoji:"🗂️",desc:"يساعدك على ترتيب مساحة العمل."}
+];
+let cart = {};
+const money = n => new Intl.NumberFormat('ar-DZ').format(n) + " دج";
+function renderProducts(category="الكل"){
+  const list = products.filter(p=>category==="الكل"||p.cat===category);
+  document.getElementById("products").innerHTML=list.map(p=>`
+    <article class="product">
+      <div class="visual" aria-hidden="true">${p.emoji}</div>
+      <div class="product-body">
+        <div class="tag">${p.cat}</div><h3>${p.name}</h3><p class="desc">${p.desc}</p>
+        <div class="product-foot"><span class="price">${money(p.price)}</span>
+        <button class="btn small" onclick="addToCart(${p.id})">أضف للسلة</button></div>
+      </div>
+    </article>`).join("");
+}
+document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");renderProducts(b.dataset.cat);
+}));
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();openCart();}
+function updateCart(){
+  const count=Object.values(cart).reduce((a,b)=>a+b,0);
+  document.getElementById("cartCount").textContent=count;
+  document.getElementById("floatingCount").textContent=count;
+  const entries=Object.entries(cart);
+  document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{
+    const p=products.find(x=>x.id===Number(id));
+    return `<div class="cart-line"><div><strong>${p.name}</strong><br><small>${money(p.price)} × ${q}</small></div>
+      <div class="qty"><button onclick="changeQty(${id},-1)">−</button><span>${q}</span><button onclick="changeQty(${id},1)">+</button></div></div>`;
+  }).join(""):"<p style='color:#aaa'>السلة فارغة حالياً.</p>";
+  const total=entries.reduce((s,[id,q])=>s+products.find(p=>p.id===Number(id)).price*q,0);
+  document.getElementById("cartTotal").textContent=money(total);
+  document.getElementById("orderSummary").value=makeSummary();
+}
+function makeSummary(){
+  const entries=Object.entries(cart);
+  if(!entries.length)return "لم تتم إضافة منتجات بعد.";
+  let total=0, lines=["طلب من متجر TOOLNI:"];
+  entries.forEach(([id,q])=>{const p=products.find(x=>x.id===Number(id));const sub=p.price*q;total+=sub;lines.push(`- ${p.name} | الكمية: ${q} | السعر: ${money(sub)}`)});
+  lines.push(`المجموع: ${money(total)}`);
+  return lines.join("\\n");
+}
+function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];updateCart();}
+function openCart(){document.getElementById("cartOverlay").classList.add("show");updateCart();}
+function closeCart(){document.getElementById("cartOverlay").classList.remove("show");}
+async function copySummary(){
+  const text=document.getElementById("orderSummary").value;
+  try{await navigator.clipboard.writeText(text);alert("تم نسخ ملخص الطلب. الصقه في خانة الملاحظات داخل النموذج.");}
+  catch(e){document.getElementById("orderSummary").focus();document.getElementById("orderSummary").select();alert("انسخ النص المحدد ثم الصقه في خانة الملاحظات داخل النموذج.");}
+}
+function goToForm(){
+  if(!Object.keys(cart).length){alert("أضف منتجاً واحداً على الأقل إلى السلة أولاً.");return;}
+  copySummary();
+  window.open(FORM_URL,"_blank","noopener");
+}
+document.getElementById("year").textContent=new Date().getFullYear();
+renderProducts();updateCart();
+</script>
+</body>
+</html>
